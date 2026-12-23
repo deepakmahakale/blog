@@ -84,7 +84,8 @@ async function handler() {
 
   const svgBuffer = Buffer.from(svgImage);
   const imageBuffer = await sharp(svgBuffer)
-    .png()
+    .flatten({ background: "#fffcf1" })
+    .png({ palette: true, compressionLevel: 9 })
     .toFile(outputImageName)
     .then(() => {
       // Write the PNG buffer to a PNG file
